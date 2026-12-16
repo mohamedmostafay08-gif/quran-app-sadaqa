@@ -3,7 +3,7 @@
  * - الصوت: كاش أولًا من audio-v1 مع دعم Range requests (مهم لـ iOS Safari)
  * يُحدَّث VERSION و ASSETS تلقائيًا بواسطة scripts/stamp-sw.js
  */
-const VERSION = '2e36005879';
+const VERSION = '53f42eee51';
 const APP_CACHE = 'app-' + VERSION;
 const AUDIO_CACHE = 'audio-v1';
 const TIMING_CACHE = 'timing-v1';
@@ -212,7 +212,7 @@ const HASHES = {
   'src/styles/components.css': 'c29eaf8c7de2',
   'src/styles/desktop.css': '3af1ce9de67a',
   'src/styles/features.css': '8cdea6bd1193',
-  'src/styles/modern.css': '2dc3e30b70c6',
+  'src/styles/modern.css': '7541e94226eb',
   'src/styles/themes.css': '60b63673d983',
   'src/ui.js': '8bc2cd16fa60',
   'src/views/about.js': '86e0ef77f8f7',
@@ -238,7 +238,7 @@ const HASHES = {
   'src/views/mushaf.js': '7f697b8e84d0',
   'src/views/nawawi.js': '7d04424076db',
   'src/views/notifyCard.js': '8c977b92b2e5',
-  'src/views/prayer.js': 'f08a7c3efaad',
+  'src/views/prayer.js': '8a5fde8350cc',
   'src/views/prophets.js': 'ee784061bc39',
   'src/views/qada.js': '652fd8767eb0',
   'src/views/quiz.js': 'a49311c7b275',
@@ -256,7 +256,7 @@ const HASHES = {
   'src/views/wallpaper.js': 'a178eac6b736',
   'src/views/welcome.js': 'a9540562b54c',
   'src/views/zakat.js': '547a57e2ce82',
-  'public/data/adhkar.json': '5c3256d080dd',
+  'public/data/adhkar.json': '79c2fecee1dc',
   'public/data/asbab.json': '0dfc6cd3c61e',
   'public/data/daily-ayahs.json': 'e8b6b7581489',
   'public/data/extra-notice.json': '5fe788558370',

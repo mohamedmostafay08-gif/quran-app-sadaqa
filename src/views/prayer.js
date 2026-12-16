@@ -260,6 +260,7 @@ export async function renderAdhkarChapter(params, query = {}, isStale) {
     const left = h('span.adk-left');
     const card = h('li.adk-item',
       h('p.adk-text', it.text),
+      it.ref ? h('div.adk-ref', h('strong', 'الدليل'), h('p', it.ref)) : null,
       h('button.adk-count', { type: 'button', onclick: () => {
         if ((counts[i] || 0) >= it.repeat) return;
         counts[i] = (counts[i] || 0) + 1;
@@ -281,11 +282,21 @@ export async function renderAdhkarChapter(params, query = {}, isStale) {
     paint();
     return card;
   });
-  mount(h('div.adhkar',
-    topbar({ title: period === 'sabah' ? 'أذكار الصباح' : period === 'masa' ? 'أذكار المساء' : ch.title, back: '#/prayer?tab=adhkar', actions: [h('button.icon-btn', { type: 'button', 'aria-label': 'إعادة العد', onclick: () => { counts = {}; save(); dispatchEvent(new HashChangeEvent('hashchange')); } }, icon('repeat'))] }),
+  // الأدلة ظاهرة افتراضيًا، ويمكن إخفاؤها لقائمة أقصر (يُحفظ الاختيار)
+  let showRefs = true;
+  try { showRefs = localStorage.getItem('qa:adhkarRefs') !== '0'; } catch { /* */ }
+  const refsBtn = h('button.icon-btn', { type: 'button', 'aria-pressed': String(showRefs), 'aria-label': 'إظهار الأدلة', title: 'إظهار الأدلة', onclick: () => {
+    showRefs = !showRefs;
+    try { localStorage.setItem('qa:adhkarRefs', showRefs ? '1' : '0'); } catch { /* */ }
+    refsBtn.setAttribute('aria-pressed', String(showRefs));
+    root.classList.toggle('hide-refs', !showRefs);
+  } }, icon('book'));
+  const root = h('div.adhkar', { class: showRefs ? 'adhkar' : 'adhkar hide-refs' },
+    topbar({ title: period === 'sabah' ? 'أذكار الصباح' : period === 'masa' ? 'أذكار المساء' : ch.title, back: '#/prayer?tab=adhkar', actions: [refsBtn, h('button.icon-btn', { type: 'button', 'aria-label': 'إعادة العد', onclick: () => { counts = {}; save(); dispatchEvent(new HashChangeEvent('hashchange')); } }, icon('repeat'))] }),
     bar,
     h('ol.adk-items', cards),
     period ? h('button.btn.ghost.block', { type: 'button', onclick: async () => { await markDone(period); toast('سُجّلت، تقبّل الله'); } }, icon('check'), 'قرأتها كلها') : null,
-  ));
+  );
+  mount(root);
   updateBar();
 }

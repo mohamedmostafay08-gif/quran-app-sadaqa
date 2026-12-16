@@ -696,3 +696,10 @@ body.focus-mode .main { padding-top: 0; }
 .rq-pick span { font-weight: 600; }
 .rq-pick small { color: var(--text-2); font-size: var(--fs-xs); }
 .rq-fallback { margin: 0; color: var(--text-2); }
+
+/* ===== دليل الذكر (حاشية حصن المسلم) ===== */
+.adk-ref { background: var(--surface-2); border-radius: var(--radius-sm); padding: var(--sp-2) var(--sp-3); display: grid; gap: 2px; }
+.adk-ref strong { font-size: var(--fs-xs); color: var(--gold); letter-spacing: .02em; }
+.adk-ref p { margin: 0; font-size: var(--fs-sm); line-height: 1.8; color: var(--text-2); white-space: pre-line; overflow-wrap: anywhere; }
+.adhkar.hide-refs .adk-ref { display: none; }
+.adhkar .topbar-actions .icon-btn[aria-pressed="true"] { color: var(--accent); }

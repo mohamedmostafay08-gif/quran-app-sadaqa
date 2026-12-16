@@ -42,7 +42,15 @@ for (const dir of ['tafsir', 'tafsir-saadi']) {
 
 try {
   const base = execSync('git merge-base HEAD origin/main', { cwd: ROOT }).toString().trim();
-  const changed = execSync(`git diff --name-only ${base} -- public/data`, { cwd: ROOT }).toString().split('\n').filter((f) => f && f !== 'public/data/extras.json');
+  let changed = execSync(`git diff --name-only ${base} -- public/data`, { cwd: ROOT }).toString().split('\n').filter((f) => f && f !== 'public/data/extras.json');
+  // adhkar.json: يُسمح بإضافة حقل الدليل (ref) فقط؛ النصوص والأعداد والعناوين يجب أن تبقى كما هي.
+  if (changed.includes('public/data/adhkar.json')) {
+    const strip = (d) => JSON.stringify((d.chapters || d).map((c) => ({ ...c, items: (c.items || []).map(({ ref, ...rest }) => rest) })));
+    let before = null;
+    try { before = JSON.parse(execSync(`git show ${base}:public/data/adhkar.json`, { cwd: ROOT, maxBuffer: 1 << 26 }).toString()); } catch {}
+    const after = read('public/data/adhkar.json');
+    if (before && strip(before) === strip(after)) { changed = changed.filter((f) => f !== 'public/data/adhkar.json'); console.log('✓ adhkar.json: نصوص الأذكار وأعدادها لم تتغير (أُضيف الدليل فقط)'); }
+  }
   check(changed.length === 0, changed.length ? `ملفات بيانات تغيّرت عن main: ${changed.join(', ')}` : 'لم يتغير أي ملف بيانات عن main');
 } catch { console.log('… تخطّي مقارنة git (المستودع غير متاح)'); }
 
