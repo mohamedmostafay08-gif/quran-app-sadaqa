@@ -3,7 +3,7 @@
  * - الصوت: كاش أولًا من audio-v1 مع دعم Range requests (مهم لـ iOS Safari)
  * يُحدَّث VERSION و ASSETS تلقائيًا بواسطة scripts/stamp-sw.js
  */
-const VERSION = '53f42eee51';
+const VERSION = '107f8ce5f6';
 const APP_CACHE = 'app-' + VERSION;
 const AUDIO_CACHE = 'audio-v1';
 const TIMING_CACHE = 'timing-v1';
@@ -256,7 +256,7 @@ const HASHES = {
   'src/views/wallpaper.js': 'a178eac6b736',
   'src/views/welcome.js': 'a9540562b54c',
   'src/views/zakat.js': '547a57e2ce82',
-  'public/data/adhkar.json': '79c2fecee1dc',
+  'public/data/adhkar.json': '421a3e65886b',
   'public/data/asbab.json': '0dfc6cd3c61e',
   'public/data/daily-ayahs.json': 'e8b6b7581489',
   'public/data/extra-notice.json': '5fe788558370',
